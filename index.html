@@ -517,13 +517,13 @@ F.zien = { span: 8.8, zc: 1.15, dx: -.75, floor: 5.4, hint: 'Tik op de ontspankn
 const CELLS = (() => {
   const c = [];
   for (let y = 0; y < 3; y++) for (let x = 0; x < 3; x++) c.push([x, y, 0]);
-  [[0, 0], [1, 0], [0, 1], [1, 1], [2, 0], [0, 2]].forEach(([x, y]) => c.push([x, y, 1]));
-  [[0, 0], [1, 0], [0, 1]].forEach(([x, y]) => c.push([x, y, 2]));
-  c.push([0, 0, 3]);
+  [[0, 0], [1, 0], [0, 1], [1, 1]].forEach(([x, y]) => c.push([x, y, 1]));
+  [[0, 0]].forEach(([x, y]) => c.push([x, y, 2]));
+  //c.push([0, 0, 3]);
   return c;
 })();
 // elk blok valt over een langere tijd en remt sterk af vlak voor het landt (ease-out quint)
-const landen = t => 1 - Math.pow(1 - t, 5);
+const landen = t => 1 - Math.pow(1 - t, 2.5);
 F.maken = { span: 7.2, zc: 1.6, floor: 4.6, t0: 1.6, draw(g, s) {
   const N = CELLS.length, VAL = 2.4, T = 13, u = (s.t % T) / T;
   const auto = u < .62 ? u / .62 : u < .84 ? 1 : 1 - ease((u - .84) / .16);
